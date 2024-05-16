@@ -4,7 +4,7 @@ using minimal_api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddGitHubService(new Uri(builder.Configuration["GitHubSettings:BaseApiUrl"]!));
-builder.Services.AddScoped<IStatsService, StatsService>();
+builder.Services.AddTransient<IStatsService, StatsService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var app = builder.Build();
