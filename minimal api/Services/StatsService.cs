@@ -13,6 +13,17 @@ public class StatsService() : IStatsService
     public RepositoryStats CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner)
     {
         var repositoryCount = repositories.Count();
+        if (repositoryCount == 0)
+            return new RepositoryStats
+            {
+                Owner = owner,
+                AvgStargazers = 0,
+                AvgWatchers = 0,
+                AvgForks = 0,
+                AvgSize = 0,
+                Letters = new Dictionary<char, int>()
+            };
+
         var totalStargazers = 0L;
         var totalWatchers = 0L;
         var totalForks = 0L;
