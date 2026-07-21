@@ -9,9 +9,7 @@ public interface IGitHubService
 
 public class GitHubService(HttpClient httpClient) : IGitHubService
 {
-    public async Task<IEnumerable<RepositoryInfo>> GetRepositoryInfosByOwnerAsync(string owner)
-    {
-        var response = await httpClient.GetFromJsonAsync<List<RepositoryInfo>>($"users/{owner}/repos");
-        return response;
-    }
+
+    public async Task<IEnumerable<RepositoryInfo>> GetRepositoryInfosByOwnerAsync(string owner) =>
+        await httpClient.GetFromJsonAsync<List<RepositoryInfo>>($"users/{owner}/repos") ?? [];
 }

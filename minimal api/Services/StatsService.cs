@@ -5,23 +5,14 @@ namespace minimal_api.Services;
 
 public interface IStatsService
 {
-    Task<RepositoryStats> GetRepositoryStatsByOwnerAsync(string owner);
+    RepositoryStats CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner);
 }
 
-public class StatsService : IStatsService
+public class StatsService() : IStatsService
 {
-    private readonly IGitHubService _gitHubService;
-
-    public StatsService(IGitHubService gitHubService)
+    public RepositoryStats CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner)
     {
-        _gitHubService = gitHubService;
-    }
-
-    public async Task<RepositoryStats> GetRepositoryStatsByOwnerAsync(string owner)
-    {
-        var repositories = (await _gitHubService.GetRepositoryInfosByOwnerAsync(owner))
-            .ToArray();
-        
+        var repositoryCount = repositories.Count();
         var totalStargazers = 0L;
         var totalWatchers = 0L;
         var totalForks = 0L;
@@ -46,10 +37,10 @@ public class StatsService : IStatsService
         var stats = new RepositoryStats
         {
             Owner = owner,
-            AvgStargazers = totalStargazers/(double)repositories.Length,
-            AvgWatchers = totalWatchers/(double)repositories.Length,
-            AvgForks = totalForks/(double)repositories.Length,
-            AvgSize = totalSize/(double)repositories.Length,
+            AvgStargazers = totalStargazers/(double)repositoryCount,
+            AvgWatchers = totalWatchers/(double)repositoryCount,
+            AvgForks = totalForks/(double)repositoryCount,
+            AvgSize = totalSize/(double)repositoryCount,
             Letters = letterCounter
         };
         return stats;
