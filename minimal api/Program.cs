@@ -34,8 +34,7 @@ app.MapGet("/weatherforecast", () =>
             .ToArray();
         return forecast;
     })
-    .WithName("GetWeatherForecast")
-    .WithOpenApi();
+    .WithName("GetWeatherForecast");
 
 app.MapGet("/repositories/{owner}", async ([FromRoute] string owner, IStatsService statsService) =>
     {
@@ -43,8 +42,7 @@ app.MapGet("/repositories/{owner}", async ([FromRoute] string owner, IStatsServi
         return result;
     })
     .WithName("GetUserRepositoriesStats")
-    .WithDescription("Get stats of Github repos of a user")
-    .WithOpenApi();
+    .WithDescription("Get stats of Github repos of a user");
 
 app.Run();
 
