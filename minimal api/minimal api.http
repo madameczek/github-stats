@@ -4,3 +4,13 @@ GET {{minimal_api_HostAddress}}/repositories/madameczek
 Accept: application/json
 
 ###
+
+// this request returns zeroed data because the owner has no repositories
+GET {{minimal_api_HostAddress}}/repositories/qwerty
+Accept: application/json
+
+###
+
+// this request will return 404 Not Found
+GET {{minimal_api_HostAddress}}/repositories/madameczekm
+Accept: application/json

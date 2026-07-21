@@ -8,7 +8,7 @@ public class RepositoryInfo
     public long Id { get; set; }
     
     [JsonPropertyName("name")]
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     
     [JsonPropertyName("stargazers_count")]
     public long StargazersCount { get; set; }

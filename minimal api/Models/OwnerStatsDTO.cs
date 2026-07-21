@@ -1,9 +1,9 @@
 namespace minimal_api.Models;
 
-public class RepositoryStats
+public class OwnerStatsDTO
 {
-    public string Owner { get; set; }
-    public IDictionary<char, int> Letters { get; set; }
+    public required string Owner { get; set; }
+    public IDictionary<char, int> Letters { get; set; } = null!;
     public double AvgStargazers { get; set; }
     public double AvgWatchers { get; set; }
     public double AvgForks { get; set; }

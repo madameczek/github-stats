@@ -5,16 +5,16 @@ namespace minimal_api.Services;
 
 public interface IStatsService
 {
-    RepositoryStats CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner);
+    OwnerStatsDTO CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner);
 }
 
 public class StatsService() : IStatsService
 {
-    public RepositoryStats CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner)
+    public OwnerStatsDTO CalculateStats(IEnumerable<RepositoryInfo> repositories, string owner)
     {
         var repositoryCount = repositories.Count();
         if (repositoryCount == 0)
-            return new RepositoryStats
+            return new OwnerStatsDTO
             {
                 Owner = owner,
                 AvgStargazers = 0,
@@ -45,7 +45,7 @@ public class StatsService() : IStatsService
             .Where(c => char.IsLetter(c.Key))
             .ToDictionary(letter => letter.Key, letter => letter.Count());
 
-        var stats = new RepositoryStats
+        var stats = new OwnerStatsDTO
         {
             Owner = owner,
             AvgStargazers = totalStargazers/(double)repositoryCount,
