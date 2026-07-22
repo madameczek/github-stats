@@ -17,7 +17,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/repositories/{owner}", GetRepositoriesInfoHandler.GetStatsByOwnerAsync)
+app.MapGet("/repositories/{owner}", GetRepositoriesStatsHandler.GetPublicRepositoriesStatsByOwnerAsync)
     .WithName("GetUserRepositoriesStats")
     .WithDescription("Get stats of Github repos of a user");
 
