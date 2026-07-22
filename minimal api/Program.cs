@@ -1,8 +1,15 @@
+using Azure.Identity;
 using minimal_api.EndpointHandlers;
 using minimal_api.Extensions;
+using minimal_api.Models;
 using minimal_api.Services;
+using minimal_api.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
+/*builder.Configuration.AddAzureKeyVault(
+    new Uri(builder.Configuration["KeyVaultSettings:BaseUrl"]!), 
+    new DefaultAzureCredential());*/
+builder.Services.Configure<GitHubSettings>(builder.Configuration.GetSection("GitHubSettings"));
 builder.Services.AddScoped<IStatsService, StatsService>();
 builder.Services.AddGitHubService(new Uri(builder.Configuration["GitHubSettings:BaseApiUrl"]!));
 builder.Services.AddEndpointsApiExplorer();
@@ -18,7 +25,15 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/repositories/{owner}", GetRepositoriesStatsHandler.GetPublicRepositoriesStatsByOwnerAsync)
-    .WithName("GetUserRepositoriesStats")
-    .WithDescription("Get stats of Github repos of a user");
+    .WithName("GetUserPublicRepositoriesStats")
+    .WithDescription("Get stats of public Github repos of a user");
+
+app.MapGet("/allrepositories", GetRepositoriesStatsHandler.GetAllRepositoriesStatsByOwnerAsync)
+    .WithName("GetAllUserRepositoriesStats")
+    .WithDescription("Get stats of all Github repos of an authorized user, both public and private. Requires valid Github access token. Token identifies a user")
+    .Produces<OwnerStatsDTO>(200)
+    .Produces(404)
+    .Produces(400)
+    .Produces(401);
 
 app.Run();

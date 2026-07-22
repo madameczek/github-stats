@@ -32,6 +32,32 @@ public static class GetRepositoriesStatsHandler
         {
             return TypedResults.Problem($"An error occurred while processing the request: {ex.Message}");
         }
+    }
 
+    public static async Task<Results<UnauthorizedHttpResult, ProblemHttpResult, BadRequest, NotFound, Ok<OwnerStatsDTO>>>
+    GetAllRepositoriesStatsByOwnerAsync(
+    [FromServices] IGitHubService gitHubService,
+    [FromServices] IStatsService statsService)
+    {
+        try
+        {
+            var repositoryInfo = await gitHubService.GetAllRepositoriesByOwnerAsync();
+            var result = statsService.CalculateStats(repositoryInfo, repositoryInfo.FirstOrDefault()?.Owner ?? string.Empty);
+            return TypedResults.Ok(result);
+        }
+        catch (HttpRequestException ex)
+        {
+            return ex.StatusCode switch
+            {
+                System.Net.HttpStatusCode.NotFound => TypedResults.NotFound(),
+                System.Net.HttpStatusCode.BadRequest => TypedResults.BadRequest(),
+                System.Net.HttpStatusCode.Unauthorized => TypedResults.Unauthorized(),
+                _ => TypedResults.Problem($"An error occurred while processing the request: {ex.Message}"),
+            };
+        }
+        catch (Exception ex)
+        {
+            return TypedResults.Problem($"An error occurred while processing the request: {ex.Message}");
+        }
     }
 }
