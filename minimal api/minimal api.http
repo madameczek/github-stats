@@ -1,5 +1,6 @@
 @minimal_api_HostAddress = http://localhost:5167
 
+// this request returns public repositories for the owner madameczek
 GET {{minimal_api_HostAddress}}/repositories/madameczek
 Accept: application/json
 
@@ -13,4 +14,11 @@ Accept: application/json
 
 // this request will return 404 Not Found
 GET {{minimal_api_HostAddress}}/repositories/madameczekm
+Accept: application/json
+
+###
+
+// this request returns all repositories for the use identifier by access token, including private ones
+// this request requires authentication with a valid github token
+GET {{minimal_api_HostAddress}}/allrepositories
 Accept: application/json

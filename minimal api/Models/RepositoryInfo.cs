@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace minimal_api.Models;
 
+[JsonConverter(typeof(RepositoryInfoConverter))]
 public class RepositoryInfo
 {
     [JsonPropertyName("id")]
@@ -9,7 +10,9 @@ public class RepositoryInfo
     
     [JsonPropertyName("name")]
     public string Name { get; set; } = string.Empty;
-    
+
+    public string Owner { get; set; } = string.Empty;
+
     [JsonPropertyName("stargazers_count")]
     public long StargazersCount { get; set; }
     
