@@ -8,7 +8,6 @@ public interface IGitHubService
 {
     Task<IEnumerable<RepositoryInfo>> GetPublicRepositoriesByOwnerAsync(string owner);
     Task<IEnumerable<RepositoryInfo>> GetAllRepositoriesByOwnerAsync();
-
 }
 
 public class GitHubService(HttpClient httpClient, IOptions<GitHubSettings> options) : IGitHubService
