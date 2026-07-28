@@ -1,9 +1,9 @@
 using Azure.Identity;
-using minimal_api.EndpointHandlers;
-using minimal_api.Extensions;
-using minimal_api.Models;
-using minimal_api.Services;
-using minimal_api.Settings;
+using github_stats.EndpointHandlers;
+using github_stats.Extensions;
+using github_stats.Models;
+using github_stats.Services;
+using github_stats.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddAzureKeyVault(

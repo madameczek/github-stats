@@ -1,6 +1,6 @@
-using minimal_api.Services;
+using github_stats.Services;
 
-namespace minimal_api.Extensions;
+namespace github_stats.Extensions;
 
 public static class StartupExtensions
 {

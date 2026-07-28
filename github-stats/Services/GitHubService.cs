@@ -1,8 +1,8 @@
+using github_stats.Settings;
 using Microsoft.Extensions.Options;
-using minimal_api.Models;
-using minimal_api.Settings;
+using github_stats.Models;
 
-namespace minimal_api.Services;
+namespace github_stats.Services;
 
 public interface IGitHubService
 {

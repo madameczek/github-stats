@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace minimal_api.Models;
+namespace github_stats.Models;
 
 public class RepositoryInfoConverter : JsonConverter<RepositoryInfo>
 {

@@ -1,4 +1,4 @@
-﻿namespace minimal_api.Settings;
+﻿namespace github_stats.Settings;
 
 public class GitHubSettings
 {
