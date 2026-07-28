@@ -1,4 +1,4 @@
-namespace minimal_api.Models;
+namespace github_stats.Models;
 
 public class OwnerStatsDTO
 {

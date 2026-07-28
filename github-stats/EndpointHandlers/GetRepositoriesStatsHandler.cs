@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using github_stats.Models;
+using github_stats.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using minimal_api.Models;
-using minimal_api.Services;
 
-namespace minimal_api.EndpointHandlers;
+namespace github_stats.EndpointHandlers;
 
 public static class GetRepositoriesStatsHandler
 {

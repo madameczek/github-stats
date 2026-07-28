@@ -1,7 +1,8 @@
 using System.Text;
-using minimal_api.Models;
+using github_stats.Entities;
+using github_stats.Models;
 
-namespace minimal_api.Services;
+namespace github_stats.Services;
 
 public interface IStatsService
 {
