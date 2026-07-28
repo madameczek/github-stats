@@ -1,6 +1,6 @@
 using github_stats.Settings;
 using Microsoft.Extensions.Options;
-using github_stats.Models;
+using github_stats.Entities;
 
 namespace github_stats.Services;
 

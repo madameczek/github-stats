@@ -1,4 +1,5 @@
 using System.Text;
+using github_stats.Entities;
 using github_stats.Models;
 
 namespace github_stats.Services;
