@@ -1,4 +1,4 @@
-# minimal api
+# github-stats
 
 This is a minimal API project that demonstrates the use of .NET 10.0 and C# 14.0 features. The project is designed to be lightweight and efficient, providing a simple way to create web APIs.
 

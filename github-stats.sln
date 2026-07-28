@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "minimal api", "minimal api\minimal api.csproj", "{D5EC7172-D202-49AA-94EE-9F1219584ED5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "github-stats", "github-stats\github-stats.csproj", "{D5EC7172-D202-49AA-94EE-9F1219584ED5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

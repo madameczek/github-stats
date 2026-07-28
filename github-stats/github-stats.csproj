@@ -4,7 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <RootNamespace>minimal_api</RootNamespace>
+        <RootNamespace>github_stats</RootNamespace>
         <UserSecretsId>43ebd14f-73a5-47e4-bd72-082acffb0992</UserSecretsId>
     </PropertyGroup>
 
