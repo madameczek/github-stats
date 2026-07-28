@@ -6,9 +6,9 @@ This is a minimal API project that demonstrates the use of .NET 10.0 and Azure K
 Connects to github API, handles HTTP requests, and returns JSON responses. It includes basic routing, middleware, and dependency injection.  
 
 ## API Endpoints:  
-- `GET /repositories/{owner}`: Retrieve statistics for a specific GitHub user's PUBLIC repositories. Calculates example metrics ;)
-- `GET /allrepositories/`: Retrieve statistics for a specific GitHub user's PUBLIC and PRIVATE repositories.
-- `GET /`: Gets the API description as a text.
+- `GET /repositories/{owner}`: Retrieve statistics for a specific GitHub user's PUBLIC repositories. Calculates example metrics
+- `GET /allrepositories/`: Retrieve statistics for a specific GitHub user's PUBLIC and PRIVATE repositories using a personal access token
+- `GET /`: Gets the API description as a text
   
 ### Metrics
 Stats include average stargazers, watchers, forks, size, and letter frequency in repository names in alphabetical order. 
